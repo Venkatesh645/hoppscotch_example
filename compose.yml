@@ -16,6 +16,18 @@ services:
       timeout: 5s
       retries: 5
 
+  pgadmin:
+    image: dpage/pgadmin4
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: root
+    ports:
+      - "5050:80"
+    depends_on:
+      hoppscotch-db:
+        condition: service_healthy
+
   hoppscotch-aio:
     image: hoppscotch/hoppscotch:latest
     restart: unless-stopped
@@ -30,6 +42,16 @@ services:
       - .env
     environment:
       - DATABASE_URL=postgresql://postgres:testpass@hoppscotch-db:5432/hoppscotch
+
+  cloudbeaver:
+    image: dbeaver/cloudbeaver:latest
+    container_name: cloudbeaver
+    # network_mode: host
+    ports:
+      - "8978:8978"
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
 
 volumes:
   db_data:

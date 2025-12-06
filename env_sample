@@ -1,0 +1,28 @@
+# Backend Config
+DATABASE_URL=postgresql://postgres:testpass@hoppscotch-db:5432/hoppscotch
+HOPP_AIO_ALTERNATE_PORT=80
+DATA_ENCRYPTION_KEY=3f4b716514e62340625513af589ef256
+
+# Whitelisted Origins (local development)
+WHITELISTED_ORIGINS="http://localhost:3170,http://localhost:3000,http://localhost:3100,app://localhost_3200,app://hoppscotch"
+
+# Frontend Config
+VITE_BASE_URL=http://localhost:3000
+VITE_SHORTCODE_BASE_URL=http://localhost:3000
+VITE_ADMIN_URL=http://localhost:3100
+VITE_BACKEND_GQL_URL=http://localhost:3170/graphql
+VITE_BACKEND_WS_URL=ws://localhost:3170/graphql
+VITE_BACKEND_API_URL=http://localhost:3170/v1
+
+# Optional: Terms links
+VITE_APP_TOS_LINK=https://docs.hoppscotch.io/support/terms
+VITE_APP_PRIVACY_POLICY_LINK=https://docs.hoppscotch.io/support/privacy
+
+# Subpath access (false for port-based local access)
+ENABLE_SUBPATH_BASED_ACCESS=false
+
+# Optional Mailer (uncomment for email testing with Mailcatcher)
+# MAILER_SMTP_ENABLE=true
+# MAILER_USE_CUSTOM_CONFIGS=false
+# MAILER_ADDRESS_FROM=from@example.com
+# MAILER_SMTP_URL=smtp://host.docker.internal:1025

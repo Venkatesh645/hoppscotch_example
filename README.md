@@ -24,6 +24,17 @@ This repository contains a Docker Compose setup for running a self-hosted instan
     - **Frontend**: [http://localhost:3000](http://localhost:3000)
     - **Admin Dashboard**: [http://localhost:3100](http://localhost:3100)
     - **Backend**: [http://localhost:3170](http://localhost:3170)
+    - **pgAdmin**: [http://localhost:5050](http://localhost:5050) (Email: `admin@admin.com`, Password: `root`)
+
+## Database Connection Details
+
+To connect to the database using pgAdmin:
+
+1.  **Host name/address**: `hoppscotch-db`
+2.  **Port**: `5432`
+3.  **Maintenance database**: `hoppscotch`
+4.  **Username**: `postgres`
+5.  **Password**: `testpass`
 
 ## Troubleshooting
 
