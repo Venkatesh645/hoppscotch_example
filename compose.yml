@@ -53,5 +53,14 @@ services:
     tty: true
     restart: unless-stopped
 
+  noco:
+    image: nocodb/nocodb:latest
+    container_name: noco
+    ports:
+      - "8090:8080"
+    # volumes:
+    #   - ./nocodb:/usr/app/data/
+    restart: unless-stopped
+
 volumes:
   db_data:
